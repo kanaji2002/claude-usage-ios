@@ -1,6 +1,7 @@
 import AppKit
 import Combine
 import ServiceManagement
+import UsageCore
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -12,8 +13,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var panel: DesktopPanel?
     private var cancellables: Set<AnyCancellable> = []
 
-    private lazy var onTopItem = item("常に手前に表示", #selector(toggleOnTop))
-    private lazy var loginItem = item("ログイン時に起動", #selector(toggleLogin))
+    private lazy var onTopItem: NSMenuItem = self.item("常に手前に表示", #selector(toggleOnTop))
+    private lazy var loginItem: NSMenuItem = self.item("ログイン時に起動", #selector(toggleLogin))
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         menu.delegate = self

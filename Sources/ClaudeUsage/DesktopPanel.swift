@@ -48,4 +48,8 @@ final class DesktopPanel: NSPanel {
 private final class DraggableHostingView: NSHostingView<UsageView> {
     override var mouseDownCanMoveWindow: Bool { true }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    override func rightMouseDown(with event: NSEvent) {
+        guard let menu else { return super.rightMouseDown(with: event) }
+        NSMenu.popUpContextMenu(menu, with: event, for: self)
+    }
 }
